@@ -57,6 +57,7 @@ test("Verify Cart Checkout and Placing the Order", async({page}) =>{
             break;
         }
     }
+
     // Accepting T&C and final Purchase
     await page.locator('label[for=checkbox2]').click();
     await page.locator('[value =Purchase]').click();
