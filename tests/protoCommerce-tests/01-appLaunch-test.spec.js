@@ -10,3 +10,5 @@ test("protoCommerce App Launch Test", async({page}) =>{
     await expect(page).toHaveTitle("LoginPage Practise | Rahul Shetty Academy");
     await expect(page).toHaveURL("https://rahulshettyacademy.com/loginpagePractise/");
 });
+
+

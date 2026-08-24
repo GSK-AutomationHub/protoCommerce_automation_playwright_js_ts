@@ -13,7 +13,7 @@ import { defineConfig, devices } from '@playwright/test';
  * @see https://playwright.dev/docs/test-configuration
  */
 export default defineConfig({
-  testDir: './tests/letsShop-tests',
+  testDir: './tests/',
   /* Run tests in files in parallel */
   timeout:40*1000,
   reporter: 'html',
@@ -25,6 +25,9 @@ export default defineConfig({
   use: {
     browserName: 'chromium',
     headless: false,
+    screenshot: 'only-on-failure',
+    trace: 'retain-on-failure',
+    video: 'retain-on-failure',
   }
 
 });

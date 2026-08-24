@@ -55,16 +55,7 @@ test("Add desired Product to cart", async ({page})=>{
     const autoSuggestion = await page.locator('.list-group');
     await autoSuggestion.waitFor();
     expect(await autoSuggestion.locator('button').first().isVisible()).toBeTruthy();
-    const suggestions = await autoSuggestion.locator('button').all();
-    //const suggestionCount = await autoSuggestion.locator('span').count();
-    for (const suggestion of suggestions){
-        const text = await suggestion.innerText();
-        console.log(text);
-        if (await text.trim() === 'India'){
-            await suggestion.click();
-            break;
-        }
-    }
+    await autoSuggestion.getByRole('button').nth(1).click();
     await expect(page.getByPlaceholder('Select Country').inputValue() ==='India');
 
     // final purchase
