@@ -63,7 +63,7 @@ test.only('UI Control Test - Child Window Handling', async({browser}) => {
     console.log(textInRed);
     let mentorEmail = textInRed.split('at')[1].trim().split(' ')[0].trim();
     await page.locator('#username').fill(mentorEmail);
-    await page.pause();
+    //await page.pause();
     console.log(await page.locator('#username').inputValue());
     await expect(page.locator('#username')).toHaveValue(mentorEmail);
 
